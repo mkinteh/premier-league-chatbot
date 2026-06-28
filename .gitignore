@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+
+# Model files (large binaries)
+*.h5
+
+# Keras tuner results
+my_tuner_results/
+
+# IDE
+.idea/
+.vscode/
+
+# Large datasets
+data/epl-logos-big/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log

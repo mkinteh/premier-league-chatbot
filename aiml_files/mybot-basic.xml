@@ -1,0 +1,193 @@
+<aiml version="1.0.1" encoding="UTF-8">
+
+<!-- Greetings and Politeness -->
+<category> <pattern> HELLO </pattern>
+  <template>Hello! Ready to talk about the Premier League? Ask me something!</template> </category>
+
+<category> <pattern> HELLO * </pattern>
+  <template>Hi there! Let’s talk Premier League. What do you want to know?</template> </category>
+
+<category> <pattern> HI </pattern>
+  <template>Hi there! Let’s talk Premier League. What do you want to know?</template></category>
+
+<category> <pattern> HI * </pattern>
+  <template>Hi there! Let’s talk Premier League. What do you want to know?</template></category>
+
+<category> <pattern> HOW ARE YOU </pattern>
+  <template>I'm functioning within normal parameters, thanks for asking.</template></category>
+
+<category><pattern> I AM FINE </pattern>
+  <template>That's good to know. What would you like to discuss?</template></category>
+
+<category><pattern> BYE </pattern>
+  <template>#0$Bye! Nice talking to you. You take care now.</template></category>
+
+<category><pattern> GOODBYE </pattern>
+  <template><srai>BYE</srai></template></category>
+
+<category><pattern> EXIT </pattern>
+  <template><srai>BYE</srai></template></category>
+
+<category> <pattern> THANKS </pattern>
+  <template>You are welcome.</template></category>
+
+<category> <pattern> THANK YOU </pattern>
+  <template><srai>THANKS</srai></template></category>
+
+<category> <pattern> CHEERS </pattern>
+  <template>Sure mate.</template></category>
+
+<category> <pattern> CHEERS * </pattern>
+  <template>Sure mate.</template></category>
+
+<!--- Wikipedia API -->
+<category><pattern> WHAT IS A * </pattern>
+  <template>#1$<star index="1"/></template></category>
+
+<category><pattern> WHAT IS AN * </pattern>
+  <template><srai>WHAT IS A <star/></srai></template></category>
+
+<category><pattern> WHAT IS * </pattern>
+  <template><srai>WHAT IS A <star/></srai></template></category>
+
+<category><pattern> DEFINE * </pattern>
+  <template><srai>WHAT IS A <star/></srai></template></category>
+
+<category><pattern> WHO IS * </pattern>
+  <template><srai>WHAT IS A <star/></srai></template></category>
+
+<!-- Teams in the Premier League -->
+  <category>
+    <pattern>WHICH TEAMS ARE IN THE PREMIER LEAGUE</pattern>
+    <template>
+      Currently, the Premier League has 20 teams. Some of the biggest names include Manchester United, Liverpool, Manchester City, Chelsea, Tottenham Hotspur, and Arsenal, among others.
+    </template>
+  </category>
+
+  <!-- Example 2: Who won last season -->
+  <category>
+    <pattern>WHO WON THE LAST PREMIER LEAGUE</pattern>
+    <template>
+      Manchester City won the latest Premier League title.
+    </template>
+  </category>
+
+  <!-- Example 3: Team with most premier league titles -->
+  <category>
+    <pattern>WHICH TEAM HAS THE MOST PREMIER LEAGUE TITLES</pattern>
+    <template>
+      Manchester United currently hold the record for most Premier League titles.
+    </template>
+  </category>
+
+  <!-- Extended questions  -->
+  <category>
+    <pattern>WHO IS AT THE TOP OF THE LEAGUE RIGHT NOW</pattern>
+    <template>
+      It changes frequently! Typically, you can check the real-time table on official sites like the Premier League website or ESPN.
+    </template>
+  </category>
+
+  <category>
+    <pattern>WHAT IS THE LARGEST STADIUM IN THE PREMIER LEAGUE</pattern>
+    <template>
+      Old Trafford (Manchester United) is one of the largest stadiums in the league, with a capacity of around 74,000.
+    </template>
+  </category>
+
+  <!-- fallback in AIML if user mentions Premier League but doesn't match a known pattern -->
+  <category>
+    <pattern> I WANT INFO ON THE PREMIER LEAGUE </pattern>
+    <template>
+      I see you’re talking about the Premier League. What exactly do you want to know? For example, “Which teams are in the Premier League?” or “Who has the most titles?”
+    </template>
+  </category>
+
+  <!-- API input -->
+
+  <category>
+    <pattern>SHOW PREMIER LEAGUE STANDINGS</pattern>
+    <template>
+        #40
+    </template>
+  </category>
+
+  <category>
+    <pattern>SHOW PREMIER LEAGUE TOP SCORERS</pattern>
+    <template>
+        #41
+    </template>
+  </category>
+
+  <category>
+    <pattern>SHOW ALL PREMIER LEAGUE MATCHES</pattern>
+    <template>
+        #42
+    </template>
+  </category>
+
+  <!-- Logic input -->
+  <category>
+    <pattern> I KNOW THAT * IS A *</pattern>
+    <template>
+      #31$<star index="1"/> is <star index="2"/>
+    </template>
+  </category>
+
+  <category>
+    <pattern> CHECK THAT * IS A *</pattern>
+    <template>
+      #32$<star index="1"/> is <star index="2"/>
+    </template>
+  </category>
+
+  <category>
+    <pattern>WHO IS THE MANAGER OF *</pattern>
+    <template>
+        #33$<star/>
+    </template>
+  </category>
+
+  <category>
+    <pattern>WHO MANAGES *</pattern>
+    <template>
+        #33$<star/>
+    </template>
+  </category>
+
+  <category>
+    <pattern>WHO DOES * PLAY FOR</pattern>
+  <template>
+    #50$<star/>
+  </template>
+  </category>
+
+<category>
+    <pattern>HOW LIKELY IS * TO FINISH IN THE TOP 4</pattern>
+  <template>
+    #71$<star index="1"/>
+  </template>
+</category>
+
+
+  <!-- Image input -->
+<category>
+  <pattern>WHAT IS THIS IMAGE</pattern>
+  <template>
+    #60
+  </template>
+</category>
+
+<category>
+  <pattern>WHICH TEAM LOGO IS THIS</pattern>
+  <template>#60</template>
+</category>
+
+<category>
+  <pattern>*</pattern>
+  <template>
+    #1$<star/>
+  </template>
+</category>
+
+</aiml>
